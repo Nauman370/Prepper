@@ -37,22 +37,34 @@ def insert_subjecttable(name,hours):
 def get_subjects():
      with sqlite3.connect(database_path)as database:
                  cursor=database.cursor()
-                 cursor.execute("SELECT FROM subjects ORDER BY id")
+                 cursor.execute("SELECT*FROM subjects ORDER BY id")
                  rows=cursor.fetchall()
                  return rows
 
 def sessions(subject,date,minutes):
       with sqlite3.connect(database_path)as database:
-                       cursor=database.cursor()
-                       cursor.execute("INSERT INTO sessions(subject,date,minutes) VALUES(?,?,?)",
-                                      (subject,date,minutes))
+                       
+                cursor=database.cursor()
+                cursor.execute("INSERT INTO sessions(subject,date,minutes) VALUES(?,?,?)",
+                        (subject,date,minutes))
 
 def get_sessions():
        with sqlite3.connect(database_path)as database:
                               cursor=database.cursor()
-                              cursor.execute("SELECT from sessions ORDER BY id")
+                              cursor.execute("SELECT*from sessions ORDER BY id")
                               rows=cursor.fetchall()
                               return rows
+
+def total_minutes():
+        with sqlite3.connect(database_path)as database:
+            cursor=database.cursor()
+            cursor.execute("SELECT SUM(minutes) FROM sessions")
+            result=cursor.fetchone()
+            if result[0]==None:
+                   return 0
+            else:
+                   return result[0]
+        
        
        
       
