@@ -12,8 +12,8 @@ header.pack(side="top",fill="x")
 style=ttk.Style()
 time=backend.total_minutes()
 time_hours=time/60
-hours_stuidied=ttk.Label(header,text=f"Total time spent studying:{time_hours}")
-hours_stuidied.pack(side="")
+hours_stuidied=ttk.Label(header,text=f"Total time spent studying:{time_hours:.1f}hours")
+hours_stuidied.pack(side="top")
 light_theme=ttk.BooleanVar(value=False)
 def theme_switch():
     if light_theme.get() is True:
@@ -21,8 +21,21 @@ def theme_switch():
     else:
         style.theme_use("solar")
 
-theme_button=ttk.Checkbutton(header,text="Light theme",variable=light_theme,command=theme_switch)
-theme_button.pack(side="left")
+theme_button=ttk.Checkbutton(header,text="Light theme",variable=light_theme,command=theme_switch,bootstyle="round-toggle")
+theme_button.pack(side="bottom")
 
+tabs=ttk.Notebook(root)
+tabs.pack(fill="x",expand=True)
+tracker=ttk.Frame(tabs)
+subjects=ttk.Frame(tabs)
+schedule=ttk.Frame(tabs)
+Grades=ttk.Frame(tabs)
+Progress=ttk.Frame(tabs)
+
+tabs.add(tracker,text="Tracker")
+tabs.add(subjects,text="goals")
+tabs.add(schedule,text="Exam time table")
+tabs.add(Grades,text="Percentage")
+tabs.add(Progress,text="Charts and Summary")
 
 root.mainloop()
