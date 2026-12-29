@@ -28,4 +28,10 @@ def init_db():
         """)
 
         cursor.execute(query1)
+
+def insert_subjecttable(name,hours):
+    with sqlite3.connect(database_path)as database:
+            cursor=database.cursor()
+            cursor.execute("INSERT INTO subjects(name,hours) VALUES(?,?)",(name,hours))
+
     
