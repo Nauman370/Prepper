@@ -19,4 +19,13 @@ def init_db():
         """)
         cursor.execute(query)
 
+        query1=("""
+                 CREATE TABLE IF NOT EXISTS sessions(
+                 id INTEGER PRIMARY KEY,
+                 subject TEXT UNIQUE,
+                 date TEXT,
+                 minutes REAL)
+        """)
+
+        cursor.execute(query1)
     
