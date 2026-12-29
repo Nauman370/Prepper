@@ -25,7 +25,7 @@ theme_button=ttk.Checkbutton(header,text="Light theme",variable=light_theme,comm
 theme_button.pack(side="bottom")
 
 tabs=ttk.Notebook(root)
-tabs.pack(fill="x",expand=True)
+tabs.pack(fill="both",expand=True)
 tracker=ttk.Frame(tabs)
 subjects=ttk.Frame(tabs)
 schedule=ttk.Frame(tabs)
