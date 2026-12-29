@@ -34,7 +34,7 @@ def insert_subjecttable(name,hours):
             cursor=database.cursor()
             cursor.execute("INSERT INTO subjects(name,hours) VALUES(?,?)",(name,hours))
 
-def get_subjects():
+def take_subjects():
      with sqlite3.connect(database_path)as database:
                  cursor=database.cursor()
                  cursor.execute("SELECT*FROM subjects ORDER BY id")
@@ -48,7 +48,7 @@ def sessions(subject,date,minutes):
                 cursor.execute("INSERT INTO sessions(subject,date,minutes) VALUES(?,?,?)",
                         (subject,date,minutes))
 
-def get_sessions():
+def take_sessions():
        with sqlite3.connect(database_path)as database:
                               cursor=database.cursor()
                               cursor.execute("SELECT*from sessions ORDER BY id")
