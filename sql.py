@@ -14,7 +14,7 @@ def init_db():
         query=("""
                 CREATE TABLE IF NOT EXISTS subjects(
                 id INTEGER PRIMARY KEY,
-                name TEXT,
+                name TEXT UNIQUE,
                 hours REAL)
         """)
         cursor.execute(query)
@@ -22,7 +22,7 @@ def init_db():
         query1=("""
                  CREATE TABLE IF NOT EXISTS sessions(
                  id INTEGER PRIMARY KEY,
-                 subject TEXT UNIQUE,
+                 subject TEXT,
                  date TEXT,
                  minutes REAL)
         """)
