@@ -8,12 +8,12 @@ backend.init_db()
 root=ttk.Window(title="Prepper",theme="solar")
 root.geometry("800x600")
 header=ttk.Frame(root)
-header.pack(side="top")
+header.pack(side="top",fill="x")
 style=ttk.Style()
 time=backend.total_minutes()
 time_hours=time/60
 hours_stuidied=ttk.Label(header,text=f"Total time spent studying:{time_hours}")
-hours_stuidied.pack(side="left")
+hours_stuidied.pack(side="")
 light_theme=ttk.BooleanVar(value=False)
 def theme_switch():
     if light_theme.get() is True:
