@@ -8,7 +8,12 @@ backend.init_db()
 root=ttk.Window(title="Prepper",theme="dracula-dark")
 root.geometry("800x600")
 header=ttk.Frame(root)
-time=backend.total_minutes.get()
+header.pack(side="top")
+time=backend.total_minutes()
 time_hours=time/60
 hours_stuidied=ttk.Label(header,text=f"Total time spent studying:{time_hours}")
 hours_stuidied.pack(side="left")
+
+
+
+root.mainloop()
