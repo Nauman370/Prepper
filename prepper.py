@@ -43,16 +43,16 @@ tabs.add(subjects,text="Goals")
 tabs.add(schedule,text="Exam time table")
 tabs.add(Grades,text="Percentage")
 tabs.add(Progress,text="Charts and Summary")
-subjects=ttk.Combobox(tracker,width=20,state="readonly")
+subjectsbox=ttk.Combobox(tracker,width=20,state="readonly")
 def refresh_table():
     rows=backend.take_subjects()
     name=[]
     for row in rows:
         name.append(row[1])
-    subjects['values']=name
-
-subjects.current()
-subjects.grid(row=0,column=2)
+    subjectsbox['values']=name
+    if name:
+        subjectsbox.current(0)
+subjectsbox.grid(row=0,column=2)
 
 refresh_table()
 root.mainloop()
