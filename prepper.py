@@ -53,6 +53,13 @@ def refresh_table():
     if name:
         subjectsbox.current(0)
 subjectsbox.grid(row=0,column=2)
+subject_frame=ttk.Frame(subjects)
+subject_frame.pack()
+subject_label=ttk.Label(subject_frame,text="Enter your subjects")
+subjectentry=ttk.Entry(subject_frame,textvariable=subject_label)
+subjectentry.grid(row=0,column=3)
+
+
 
 refresh_table()
 root.mainloop()
