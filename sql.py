@@ -1,0 +1,22 @@
+import sqlite3
+import os
+import sys
+
+if getattr(sys, 'frozen', False):
+    base_dir=os.path.dirname(sys.executable)
+else:
+    base_dir=os.path.dirname(os.path.abspath(__file__))
+database_path = os.path.join(base_dir, "study.db")
+
+def init_db():
+    with sqlite3.connect(database_path)as database:
+        cursor=database.cursor()
+        query=("""
+                CREATE TABLE IF NOT EXISTS subjects(
+                id INTEGER PRIMARY KEY,
+                name TEXT,
+                hours REAL)
+        """)
+        cursor.execute(query)
+
+    
