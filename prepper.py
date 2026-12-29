@@ -5,7 +5,7 @@ import backend
 
 backend.init_db()
 
-root=ttk.Window(title="Prepper",theme="solar")
+root=ttk.Window(title="Prepper",theme="journal")
 root.geometry("800x600")
 style=ttk.Style()
 prepper_frame=ttk.Frame(root)
@@ -20,14 +20,14 @@ time=backend.total_minutes()
 time_hours=time/60
 hours_stuidied=ttk.Label(header,text=f"Total time spent studying:{time_hours:.1f}hours")
 hours_stuidied.pack(side="top")
-light_theme=ttk.BooleanVar(value=False)
+dark_theme=ttk.BooleanVar(value=False)
 def theme_switch():
-    if light_theme.get() is True:
-        style.theme_use("journal")
-    else:
+    if dark_theme.get() is True:
         style.theme_use("solar")
+    else:
+        style.theme_use("journal")
 
-theme_button=ttk.Checkbutton(header,text="Light theme",variable=light_theme,command=theme_switch,bootstyle="round-toggle")
+theme_button=ttk.Checkbutton(header,text="dark theme",variable=dark_theme,command=theme_switch,bootstyle="round-toggle")
 theme_button.pack(side="bottom")
 
 tabs=ttk.Notebook(root)
@@ -39,9 +39,20 @@ Grades=ttk.Frame(tabs)
 Progress=ttk.Frame(tabs)
 
 tabs.add(tracker,text="Tracker")
-tabs.add(subjects,text="goals")
+tabs.add(subjects,text="Goals")
 tabs.add(schedule,text="Exam time table")
 tabs.add(Grades,text="Percentage")
 tabs.add(Progress,text="Charts and Summary")
 
+def refresh_table():
+    rows=backend.take_subjects()
+    for row in rows:
+        name=row[1]
+    
+    subjects=ttk.Combobox(tracker,width=20)
+    subjects['values']=name
+    subjects.current()
+    subjects.grid(row=0,column=2)
+
+refresh_table()
 root.mainloop()
