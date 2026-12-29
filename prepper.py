@@ -13,7 +13,9 @@ time=backend.total_minutes()
 time_hours=time/60
 hours_stuidied=ttk.Label(header,text=f"Total time spent studying:{time_hours}")
 hours_stuidied.pack(side="left")
+light_theme=ttk.BooleanVar(value=False)
 
+theme_button=ttk.Checkbutton(header,text="Light theme",variable=light_theme,command=)
 
 
 root.mainloop()
