@@ -16,8 +16,8 @@ prepper_label2=ttk.Label(prepper_frame,text="Your study Partner",font=("bold",12
 prepper_label2.pack(side="bottom")
 header=ttk.Frame(root)
 header.pack(side="top",fill="x")
-time=backend.total_minutes()
-time_hours=time/60
+time_backend=backend.total_minutes()
+time_hours=time_backend/60
 hours_stuidied=ttk.Label(header,text=f"Total time spent studying:{time_hours:.1f}hours")
 hours_stuidied.pack(side="top")
 dark_theme=ttk.BooleanVar(value=False)
@@ -36,7 +36,7 @@ def clock():
     minute=time.strftime("%M")
     second=time.strftime("%S")
 
-    clock_label.configure(text=hour+":"minute+":"second)
+    clock_label.configure(text=hour + minute + second)
 
     clock_label.after(1,clock)
 
