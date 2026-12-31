@@ -32,11 +32,11 @@ theme_button.pack(side="bottom")
 clock_label=ttk.Label(header,text="",font=("Bold",42))
 clock_label.pack(side="right")
 def clock():
-    hour=time.strftime("%H")
+    hour=time.strftime("%I")
     minute=time.strftime("%M")
     second=time.strftime("%S")
-
-    clock_label.configure(text=f"{hour} :  {minute} :  {second}")
+    week=time.strftime("%A")
+    clock_label.configure(text=f"{hour} :  {minute} :  {second} :{week}")
 
     clock_label.after(1,clock)
 
