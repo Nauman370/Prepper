@@ -37,7 +37,6 @@ def clock():
     second=time.strftime("%S")
     week=time.strftime("%A")
     clock_label.configure(text=f"{hour} :  {minute} :  {second} :{week}")
-
     clock_label.after(1,clock)
 
 
@@ -63,13 +62,24 @@ def refresh_table():
     subjectsbox['values']=name
     if name:
         subjectsbox.current(0)
-subjectsbox.grid(row=0,column=2)
+subjectsbox.pack(side="top")
 subject_frame=ttk.Frame(subjects)
 subject_frame.pack()
 subject_label=ttk.Label(subject_frame,text="Enter your subjects")
 subjectentry=ttk.Entry(subject_frame,textvariable=subject_label)
-subjectentry.grid(row=0,column=3)
+subjectentry.pack(side="top")
 
+start_time=time.time()
+
+stop_time=time.time()
+
+elapsed=stop_time-start_time
+
+
+
+var=ttk.StringVar(value=elapsed)
+stopwatch_label=ttk.Label(tracker,textvariable=var,font=("Bold",25))
+stopwatch_label.pack(side="top",pady=60)
 
 clock()
 refresh_table()
