@@ -36,7 +36,7 @@ def clock():
     minute=time.strftime("%M")
     second=time.strftime("%S")
 
-    clock_label.configure(text=hour + minute + second)
+    clock_label.configure(text=f"{hour} :  {minute} :  {second}")
 
     clock_label.after(1,clock)
 
