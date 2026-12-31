@@ -67,19 +67,20 @@ subject_frame=ttk.Frame(subjects)
 subject_frame.pack()
 subject_label=ttk.Label(subject_frame,text="Enter your subjects")
 subjectentry=ttk.Entry(subject_frame,textvariable=subject_label)
-subjectentry.pack(side="top")
+subjectentry.pack(side="top") 
 
-start_time=time.time()
-
-stop_time=time.time()
-
-elapsed=stop_time-start_time
-
-
-
-var=ttk.StringVar(value=elapsed)
+var=ttk.IntVar()
 stopwatch_label=ttk.Label(tracker,textvariable=var,font=("Bold",25))
 stopwatch_label.pack(side="top",pady=60)
+
+start_stopwatch=ttk.Button(tracker,text="Start",onvalue=1,offvalue=1)
+start_stopwatch.pack(pady=10,side="top")
+
+stop_watch=ttk.Button(tracker,text="Stop")
+stop_watch.pack(padx=10,pady=10,side="top")
+def stopwatch():
+    if var.get==1:
+        
 
 clock()
 refresh_table()
