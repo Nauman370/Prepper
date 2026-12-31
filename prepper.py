@@ -72,26 +72,24 @@ subjectentry.pack(side="top")
 
 var=ttk.IntVar()
 var1=ttk.IntVar()
+stopwatchvar=ttk.StringVar(value="0")
 def stopwatch():
-    global start_time,stop_time
+    global start_time,stop_time,stopwatchvar
     if var.get()==0:
         var1==1
     if var.get()==1:
-        start_time=time.time()
+        start_time=int(time.time())
         return start_time
     if var1.get()==1:
-        stop_time=time.time()
+        stop_time=int(time.time())
+        elapsed=stop_time-start_time
+        stopwatchvar.set(elapsed)
         return stop_time
     
 start_stopwatch=ttk.Checkbutton(tracker,text="Start",textvariable=var,onvalue=1,offvalue=0,command=stopwatch)
 start_stopwatch.pack(pady=10,side="top")
 stop_watch=ttk.Button(tracker,text="Stop",command=stopwatch,textvariable=var1)
 stop_watch.pack(padx=10,pady=10,side="top")
-initial=start_time.get()
-final=stop_time.get()
-
-elapsed=final-initial
-stopwatchvar=ttk.StringVar(value=final)
 stopwatch_label=ttk.Label(tracker,textvariable=stopwatchvar,font=("Bold",25))
 stopwatch_label.pack(side="top",pady=60)
 clock()
