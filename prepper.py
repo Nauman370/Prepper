@@ -4,7 +4,8 @@ from tkinter import messagebox
 import backend
 
 backend.init_db()
-
+start_time=0
+stop_time=0
 root=ttk.Window(title="Prepper",theme="journal")
 root.geometry("800x600")
 style=ttk.Style()
@@ -82,9 +83,9 @@ def stopwatch():
         stop_time=time.time()
         return stop_time
     
-start_stopwatch=ttk.Button(tracker,text="Start",textvariable=var,onvalue=1,offvalue=0,command=stopwatch)
+start_stopwatch=ttk.Checkbutton(tracker,text="Start",textvariable=var,onvalue=1,offvalue=0,command=stopwatch)
 start_stopwatch.pack(pady=10,side="top")
-stop_watch=ttk.Button(tracker,text="Stop",command=stopwatch,variable=var1)
+stop_watch=ttk.Button(tracker,text="Stop",command=stopwatch,textvariable=var1)
 stop_watch.pack(padx=10,pady=10,side="top")
 initial=start_time.get()
 final=stop_time.get()
