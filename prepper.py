@@ -1,6 +1,7 @@
 import ttkbootstrap as ttk
 import time
 from tkinter import messagebox
+from datetime import datetime
 import backend
 
 backend.init_db()
@@ -31,10 +32,11 @@ theme_button=ttk.Checkbutton(header,text="dark theme",variable=dark_theme,comman
 theme_button.pack(side="bottom")
 clock_label=ttk.Label(header)
 def clock():
-    hour=time.strftime("%H")
-    minute=time.strftime("%M")
-    second=time.strftime("%S")
-    clock_label=ttk.Label(header,text=f"{hour}:{minute}:{second}")
+    clock=datetime(1,1,1)
+    clock=datetime.strptime(clock,"%H,%M,%S")
+    clock.strftime("%H:%M:%S")
+
+    clock_label=ttk.Label(header,text=f"Time:{clock}")
     clock_label.pack(side="right")
     clock_label.after(1,clock)
 
