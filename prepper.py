@@ -29,10 +29,16 @@ def theme_switch():
 
 theme_button=ttk.Checkbutton(header,text="dark theme",variable=dark_theme,command=theme_switch,bootstyle="round-toggle")
 theme_button.pack(side="bottom")
+clock_label=ttk.Label(header)
 def clock():
     hour=time.strftime("%H")
-    minute=time.strftime("M")
+    minute=time.strftime("%M")
     second=time.strftime("%S")
+    clock_label=ttk.Label(header,text=f"{hour}:{minute}:{second}")
+    clock_label.pack(side="right")
+    clock_label.after(1,clock)
+
+
 tabs=ttk.Notebook(root)
 tabs.pack(fill="both",expand=True)
 tracker=ttk.Frame(tabs)
@@ -63,6 +69,6 @@ subjectentry=ttk.Entry(subject_frame,textvariable=subject_label)
 subjectentry.grid(row=0,column=3)
 
 
-
+clock()
 refresh_table()
 root.mainloop()
