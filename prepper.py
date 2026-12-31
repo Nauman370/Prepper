@@ -1,5 +1,5 @@
 import ttkbootstrap as ttk
-import datetime
+import time
 from tkinter import messagebox
 import backend
 
@@ -29,7 +29,10 @@ def theme_switch():
 
 theme_button=ttk.Checkbutton(header,text="dark theme",variable=dark_theme,command=theme_switch,bootstyle="round-toggle")
 theme_button.pack(side="bottom")
-
+def clock():
+    hour=time.strftime("%H")
+    minute=time.strftime("M")
+    second=time.strftime("%S")
 tabs=ttk.Notebook(root)
 tabs.pack(fill="both",expand=True)
 tracker=ttk.Frame(tabs)
