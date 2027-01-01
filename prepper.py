@@ -71,6 +71,7 @@ tabs.add(Progress, text="Charts and Summary")
 tracker.columnconfigure(0, weight=1)
 tracker.columnconfigure(1, weight=1)
 
+
 select_label = ttk.Label(tracker, text="Select Subject:", font=("Arial", 11, "bold"))
 select_label.grid(row=0, column=0, padx=20, pady=(20, 5), sticky="w")
 
@@ -82,8 +83,13 @@ entersubjectlabel.grid(row=2, column=0, padx=20, pady=(10, 5), sticky="w")
 
 subjectsboxentry = ttk.Entry(tracker, width=27)
 subjectsboxentry.grid(row=3, column=0, padx=20, pady=(0, 10), sticky="ew")
+def add_subject():
+    subjectname=subjectsboxentry.get()
 
-subjectsboxentrybutton = ttk.Button(tracker, text="Save subject", bootstyle="success")
+    if not subjectname:
+        messagebox.showwarning("No subject","Please Enter A Subject")
+    
+subjectsboxentrybutton = ttk.Button(tracker, text="Save subject", bootstyle="success",command=add_subject)
 subjectsboxentrybutton.grid(row=4, column=0, padx=20, pady=(0, 20), sticky="w")
 
 def refresh_table():
