@@ -1,6 +1,7 @@
 import ttkbootstrap as ttk
 import time
 from tkinter import messagebox
+from datetime import date
 import backend
 
 backend.init_db()
@@ -124,12 +125,38 @@ def stopwatch():
         stopwatch_label.after(1000, stopwatch)
 
 def stopwatch1():
-    global stop_time
+    global start_time, stop_time
     if var.get() == 1:
         var.set(0)
         stop_time = int(time.time())
-        elapsed = stop_time - start_time
-        stopwatchvar.set(elapsed)
+        elapsed_seconds = stop_time - start_time
+
+        start_time = 0
+        stopwatchvar.set("0")
+
+        selected_subject = subjectsbox.get()
+        if selected_subject and elapsed_seconds > 0:
+            minutes = round(elapsed_seconds / 60, 2)
+            today = date.today().isoformat() 
+
+            backend.sessions(selected_subject, today, minutes)
+
+                        
+            new_total_hours = backend.total_minutes() / 60
+            hours_stuidied.configure(
+                text=f"Total time spent studying:{new_total_hours:.1f}hours"
+            )
+
+            messagebox.showinfo(
+                "Session Saved",
+                f"Logged {minutes} minutes for {selected_subject}!",
+            )
+        elif not selected_subject:
+            messagebox.showwarning(
+                "No Subject",
+                "Select a subject before stopping to log your time.",
+            )
+
 
 btn_frame = ttk.Frame(tracker)
 btn_frame.grid(row=3, column=1, padx=20, pady=10)
