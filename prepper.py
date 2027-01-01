@@ -4,86 +4,118 @@ from tkinter import messagebox
 import backend
 
 backend.init_db()
-start_time=0
-stop_time=0
-root=ttk.Window(title="Prepper",theme="journal")
+start_time = 0
+stop_time = 0
+
+root = ttk.Window(title="Prepper", theme="journal")
 root.geometry("800x600")
-style=ttk.Style()
-prepper_frame=ttk.Frame(root)
+style = ttk.Style()
+
+# --- Title & Header (Untouched) ---
+prepper_frame = ttk.Frame(root)
 prepper_frame.pack(side="left")
-prepper_label=ttk.Label(prepper_frame,text="Prepper",font=("Arial",32)) 
+prepper_label = ttk.Label(prepper_frame, text="Prepper", font=("Arial", 32))
 prepper_label.pack(side="left")
-prepper_label2=ttk.Label(prepper_frame,text="Your study Partner",font=("bold",12))
+prepper_label2 = ttk.Label(prepper_frame, text="Your study Partner", font=("bold", 12))
 prepper_label2.pack(side="bottom")
-header=ttk.Frame(root)
-header.pack(side="top",fill="x")
-time_backend=backend.total_minutes()
-time_hours=time_backend/60
-hours_stuidied=ttk.Label(header,text=f"Total time spent studying:{time_hours:.1f}hours")
+
+header = ttk.Frame(root)
+header.pack(side="top", fill="x")
+time_backend = backend.total_minutes()
+time_hours = time_backend / 60
+hours_stuidied = ttk.Label(header, text=f"Total time spent studying:{time_hours:.1f}hours")
 hours_stuidied.pack(side="top")
-dark_theme=ttk.BooleanVar(value=False)
+
+dark_theme = ttk.BooleanVar(value=False)
+
 def theme_switch():
     if dark_theme.get() is True:
         style.theme_use("solar")
     else:
         style.theme_use("journal")
 
-theme_button=ttk.Checkbutton(header,text="dark theme",variable=dark_theme,command=theme_switch,bootstyle="round-toggle")
+theme_button = ttk.Checkbutton(
+    header,
+    text="dark theme",
+    variable=dark_theme,
+    command=theme_switch,
+    bootstyle="round-toggle"
+)
 theme_button.pack(side="bottom")
-clock_label=ttk.Label(header,text="",font=("Bold",42))
+
+clock_label = ttk.Label(header, text="", font=("Bold", 42))
 clock_label.pack(side="right")
+
 def clock():
-    hour=time.strftime("%I")
-    minute=time.strftime("%M")
-    second=time.strftime("%S")
-    week=time.strftime("%A")
-    clock_label.configure(text=f"{hour} :  {minute} :  {second} :{week}")
-    clock_label.after(1,clock)
+    hour = time.strftime("%I")
+    minute = time.strftime("%M")
+    second = time.strftime("%S")
+    week = time.strftime("%A")
+    clock_label.configure(text=f"{hour} : {minute} : {second} :{week}")
+    clock_label.after(1, clock)
 
+# --- Notebook Tabs ---
+tabs = ttk.Notebook(root)
+tabs.pack(fill="both", expand=True)
 
-tabs=ttk.Notebook(root)
-tabs.pack(fill="both",expand=True)
-tracker=ttk.Frame(tabs)
-subjects=ttk.Frame(tabs)
-schedule=ttk.Frame(tabs)
-Grades=ttk.Frame(tabs)
-Progress=ttk.Frame(tabs)
+tracker = ttk.Frame(tabs)
+Plan = ttk.Frame(tabs)
+schedule = ttk.Frame(tabs)
+Grades = ttk.Frame(tabs)
+Progress = ttk.Frame(tabs)
 
-tabs.add(tracker,text="Tracker")
-tabs.add(subjects,text="Goals")
-tabs.add(schedule,text="Exam time table")
-tabs.add(Grades,text="Percentage")
-tabs.add(Progress,text="Charts and Summary")
-subjectsbox=ttk.Combobox(tracker,width=20,state="readonly")
+tabs.add(tracker, text="Tracker")
+tabs.add(Plan, text="Goals")
+tabs.add(schedule, text="Exam time table")
+tabs.add(Grades, text="Percentage")
+tabs.add(Progress, text="Charts and Summary")
+tracker.columnconfigure(0, weight=1)
+tracker.columnconfigure(1, weight=1)
+
+select_label = ttk.Label(tracker, text="Select Subject:", font=("Arial", 11, "bold"))
+select_label.grid(row=0, column=0, padx=20, pady=(20, 5), sticky="w")
+
+subjectsbox = ttk.Combobox(tracker, width=25, state="readonly")
+subjectsbox.grid(row=1, column=0, padx=20, pady=(0, 15), sticky="ew")
+
+entersubjectlabel = ttk.Label(tracker, text="Enter the subject you are studying:", font=("Arial", 11, "bold"))
+entersubjectlabel.grid(row=2, column=0, padx=20, pady=(10, 5), sticky="w")
+
+subjectsboxentry = ttk.Entry(tracker, width=27)
+subjectsboxentry.grid(row=3, column=0, padx=20, pady=(0, 10), sticky="ew")
+
+subjectsboxentrybutton = ttk.Button(tracker, text="Save subject", bootstyle="success")
+subjectsboxentrybutton.grid(row=4, column=0, padx=20, pady=(0, 20), sticky="w")
+
 def refresh_table():
-    rows=backend.take_subjects()
-    name=[]
+    rows = backend.take_subjects()
+    name = []
     for row in rows:
         name.append(row[1])
-    subjectsbox['values']=name
+    subjectsbox['values'] = name
     if name:
         subjectsbox.current(0)
-subjectsbox.pack(side="top")
-subject_frame=ttk.Frame(subjects)
-subject_frame.pack()
-subject_label=ttk.Label(subject_frame,text="Enter your subjects")
-subjectentry=ttk.Entry(subject_frame,textvariable=subject_label)
-subjectentry.pack(side="top") 
 
-var=ttk.IntVar()
-var1=ttk.IntVar()
-stopwatchvar=ttk.StringVar(value="0")
-stopwatch_label=ttk.Label(tracker,textvariable=stopwatchvar,font=("Bold",25))
-stopwatch_label.pack(side="top",pady=60)
+# Right Column: Stopwatch
+var = ttk.IntVar()
+var1 = ttk.IntVar()
+
+timer_title = ttk.Label(tracker, text="Study Timer", font=("Arial", 12, "bold"))
+timer_title.grid(row=0, column=1, padx=20, pady=(20, 5))
+
+stopwatchvar = ttk.StringVar(value="0")
+stopwatch_label = ttk.Label(tracker, textvariable=stopwatchvar, font=("Arial", 36, "bold"), bootstyle="primary")
+stopwatch_label.grid(row=1, column=1, rowspan=2, padx=20, pady=10)
+
 def stopwatch():
     global start_time
     if var.get() == 1:
-        if start_time==0:
-
+        if start_time == 0:
             start_time = int(time.time())
         elapsed = int(time.time()) - start_time
         stopwatchvar.set(elapsed)
-        stopwatch_label.after(1000,stopwatch)
+        stopwatch_label.after(1000, stopwatch)
+
 def stopwatch1():
     global stop_time
     if var.get() == 1:
@@ -92,10 +124,36 @@ def stopwatch1():
         elapsed = stop_time - start_time
         stopwatchvar.set(elapsed)
 
-start_stopwatch = ttk.Checkbutton(tracker, text="Start", variable=var, onvalue=1, offvalue=0, command=stopwatch)
-start_stopwatch.pack(pady=10, side="top")
-stop_watch = ttk.Button(tracker, text="Stop", command=stopwatch1)
-stop_watch.pack(padx=10, pady=10, side="top")
+btn_frame = ttk.Frame(tracker)
+btn_frame.grid(row=3, column=1, padx=20, pady=10)
+
+start_stopwatch = ttk.Checkbutton(
+    btn_frame,
+    text="Start",
+    variable=var,
+    onvalue=1,
+    offvalue=0,
+    command=stopwatch,
+    bootstyle="success-toolbutton",
+    width=10
+)
+start_stopwatch.grid(row=0, column=0, padx=5)
+
+stop_watch = ttk.Button(
+    btn_frame,
+    text="Stop",
+    command=stopwatch1,
+    bootstyle="danger",
+    width=10
+)
+stop_watch.grid(row=0, column=1, padx=5)
+
+# --- Plan Tab ---
+todo_frame = ttk.Frame(Plan)
+todo_frame.grid(padx=20, pady=20)
+label1 = ttk.Label(todo_frame, text="Enter your Plan")
+label1.grid(row=0, column=0)
+
 clock()
 refresh_table()
 root.mainloop()
