@@ -2,6 +2,7 @@ import ttkbootstrap as ttk
 import time
 from tkinter import messagebox
 from datetime import date
+import sqlite3
 import backend
 
 backend.init_db()
@@ -181,7 +182,7 @@ stop_watch = ttk.Button(
     bootstyle="danger",
     width=10
 )
-stop_watch.grid(row=0, column=1, padx=5)
+stop_watch.grid(row=1, column=0, padx=0)
 
 history_frame=ttk.Frame(tracker)
 history_frame.grid(row=6,column=2,padx=20,pady=5)
@@ -198,13 +199,24 @@ def loadhistory():
     history_tree.delete(*history_tree.get_children())
     data=backend.take_sessions()
     for row in data:
-        history_tree.insert("","end",values=(row[1],row[2],row[3]))
+        history_tree.insert("","end",iid=row[0],values=(row[1],row[2],row[3]))
     
+def deletehistory():
+    selected=history_tree.selection()
+    if not selected:
+        messagebox.showerror("Error","Select a session")
+        return
+    index=selected[0]
+    with sqlite3.connect("study.db")as database:
+        cursor=database.cursor()
+        cursor.execute("DELETE FROM sessions WHERE id=?",(index,))
+    loadhistory()
 
-    
 load_button=ttk.Button(tracker,text="Load History",command=loadhistory)
 load_button.grid(row=7,column=2,padx=20,pady=5)
 
+delete_button=ttk.Button(tracker,text="Delete",command=deletehistory)
+delete_button.grid(row=7,column=3,padx=10,pady=5)
 todo_frame = ttk.Frame(Plan)
 todo_frame.grid(padx=20, pady=20)
 label1 = ttk.Label(todo_frame, text="Enter your Plan")
