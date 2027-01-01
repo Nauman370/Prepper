@@ -200,14 +200,14 @@ history_columns=("Subjects","Hours","Date")
 history_tree=ttk.Treeview(tracker,bootstyle="info",columns=history_columns,show="headings")
 
 history_tree.heading("Subjects",text="Subject")
-history_tree.heading("Hours",text="Time Stuidied")
+history_tree.heading("Hours",text="Time Studied")
 history_tree.heading("Date",text="Date")
 history_tree.grid(row=1,column=2)
 def loadhistory():
     history_tree.delete(*history_tree.get_children())
     data=backend.take_sessions()
     for row in data:
-        history_tree.insert("","end",iid=row[0],values=(row[1],row[2],row[3]))
+        history_tree.insert("","end",iid=row[0],values=(row[1],row[3],row[2]))
     
 def deletehistory():
     selected=history_tree.selection()
@@ -225,7 +225,7 @@ def deleteall():
         with sqlite3.connect("study.db")as database:
             cursor=database.cursor()
             cursor.execute("DELETE FROM sessions")
-            loadhistory()
+        loadhistory()
 
 load_button=ttk.Button(tracker,text="Load History",command=loadhistory)
 load_button.grid(row=7,column=2,padx=20,pady=5)
