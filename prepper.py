@@ -186,14 +186,24 @@ stop_watch.grid(row=0, column=1, padx=5)
 history_frame=ttk.Frame(tracker)
 history_frame.grid(row=6,column=2,padx=20,pady=5)
 
-history_columns=("Subjects","Hours")
+history_columns=("Subjects","Hours","Date")
 
 history_tree=ttk.Treeview(tracker,bootstyle="info",columns=history_columns,show="headings")
 
 history_tree.heading("Subjects",text="Subject")
 history_tree.heading("Hours",text="Time Stuidied")
+history_tree.heading("Date",text="Date")
 history_tree.grid(row=1,column=2)
+def loadhistory():
+    history_tree.delete(*history_tree.get_children())
+    data=backend.take_sessions()
+    for row in data:
+        history_tree.insert("","end",values=row)
+    
 
+    
+load_button=ttk.Button(tracker,text="Load History",command=loadhistory)
+load_button.grid(row=7,column=2,padx=20,pady=5)
 
 todo_frame = ttk.Frame(Plan)
 todo_frame.grid(padx=20, pady=20)
