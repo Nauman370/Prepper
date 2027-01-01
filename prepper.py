@@ -88,6 +88,9 @@ def add_subject():
 
     if not subjectname:
         messagebox.showwarning("No subject","Please Enter A Subject")
+    backend.insert_subjecttable(subjectname,0)
+    subjectsboxentry.delete(0,"end")
+    refresh_table()
     
 subjectsboxentrybutton = ttk.Button(tracker, text="Save subject", bootstyle="success",command=add_subject)
 subjectsboxentrybutton.grid(row=4, column=0, padx=20, pady=(0, 20), sticky="w")
