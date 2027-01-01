@@ -28,7 +28,7 @@ def refresh_total():
     global hours_stuidied
     time_backend = backend.total_minutes()
     time_hours = time_backend / 60
-    hours_stuidied.configure(text=f"Total time spent studying: {time_hours:.1f} hours")
+    hours_stuidied.configure(text=f"Total time spent studying: {time_hours} hours")
 
 hours_stuidied.pack(side="top")
 dark_theme = ttk.BooleanVar(value=False)
