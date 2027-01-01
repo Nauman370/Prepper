@@ -183,6 +183,18 @@ stop_watch = ttk.Button(
 )
 stop_watch.grid(row=0, column=1, padx=5)
 
+history_frame=ttk.Frame(tracker)
+history_frame.grid(row=6,column=2,padx=20,pady=5)
+
+history_columns=("Subjects","Hours")
+
+history_tree=ttk.Treeview(tracker,bootstyle="info",columns=history_columns,show="headings")
+
+history_tree.heading("Subjects",text="Subject")
+history_tree.heading("Hours",text="Time Stuidied")
+history_tree.grid(row=1,column=2)
+
+
 todo_frame = ttk.Frame(Plan)
 todo_frame.grid(padx=20, pady=20)
 label1 = ttk.Label(todo_frame, text="Enter your Plan")
