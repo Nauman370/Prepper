@@ -211,12 +211,22 @@ def deletehistory():
         cursor=database.cursor()
         cursor.execute("DELETE FROM sessions WHERE id=?",(index,))
     loadhistory()
+def deleteall():
+    question=messagebox.askyesno("Sure?","Do you want to delete all sessions?")
+    if question:
+        with sqlite3.connect("study.db")as database:
+            cursor=database.cursor()
+            cursor.execute("DELETE FROM sessions")
+            loadhistory()
 
 load_button=ttk.Button(tracker,text="Load History",command=loadhistory)
 load_button.grid(row=7,column=2,padx=20,pady=5)
 
 delete_button=ttk.Button(tracker,text="Delete",command=deletehistory)
 delete_button.grid(row=7,column=3,padx=10,pady=5)
+
+delete_all_button=ttk.Button(tracker,text="Delete all sessions",command=deleteall)
+delete_all_button.grid(row=9,column=3,pady=10)
 todo_frame = ttk.Frame(Plan)
 todo_frame.grid(padx=20, pady=20)
 label1 = ttk.Label(todo_frame, text="Enter your Plan")
