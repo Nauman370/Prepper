@@ -11,7 +11,6 @@ root = ttk.Window(title="Prepper", theme="journal")
 root.geometry("800x600")
 style = ttk.Style()
 
-# --- Title & Header (Untouched) ---
 prepper_frame = ttk.Frame(root)
 prepper_frame.pack(side="left")
 prepper_label = ttk.Label(prepper_frame, text="Prepper", font=("Arial", 32))
@@ -54,7 +53,7 @@ def clock():
     clock_label.configure(text=f"{hour} : {minute} : {second} :{week}")
     clock_label.after(1, clock)
 
-# --- Notebook Tabs ---
+
 tabs = ttk.Notebook(root)
 tabs.pack(fill="both", expand=True)
 
@@ -96,7 +95,6 @@ def refresh_table():
     if name:
         subjectsbox.current(0)
 
-# Right Column: Stopwatch
 var = ttk.IntVar()
 var1 = ttk.IntVar()
 
@@ -148,7 +146,6 @@ stop_watch = ttk.Button(
 )
 stop_watch.grid(row=0, column=1, padx=5)
 
-# --- Plan Tab ---
 todo_frame = ttk.Frame(Plan)
 todo_frame.grid(padx=20, pady=20)
 label1 = ttk.Label(todo_frame, text="Enter your Plan")
