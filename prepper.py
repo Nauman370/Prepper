@@ -151,6 +151,7 @@ def stopwatch1():
                 "Session Saved",
                 f"Logged {minutes} minutes for {selected_subject}!",
             )
+            messagebox.showinfo("info",f"You studied for {elapsed_seconds}secs or {minutes}minutes")
         elif not selected_subject:
             messagebox.showwarning(
                 "No Subject",
