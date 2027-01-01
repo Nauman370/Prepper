@@ -19,14 +19,18 @@ prepper_label = ttk.Label(prepper_frame, text="Prepper", font=("Arial", 32))
 prepper_label.pack(side="left")
 prepper_label2 = ttk.Label(prepper_frame, text="Your study Partner", font=("bold", 12))
 prepper_label2.pack(side="bottom")
-
 header = ttk.Frame(root)
 header.pack(side="top", fill="x")
 time_backend = backend.total_minutes()
 time_hours = time_backend / 60
 hours_stuidied = ttk.Label(header, text=f"Total time spent studying:{time_hours:.1f}hours")
-hours_stuidied.pack(side="top")
+def refresh_total():
+    global hours_stuidied
+    time_backend = backend.total_minutes()
+    time_hours = time_backend / 60
+    hours_stuidied.configure(text=f"Total time spent studying: {time_hours:.1f} hours")
 
+hours_stuidied.pack(side="top")
 dark_theme = ttk.BooleanVar(value=False)
 
 def theme_switch():
@@ -90,6 +94,7 @@ def add_subject():
 
     if not subjectname:
         messagebox.showwarning("No subject","Please Enter A Subject")
+        return
     backend.insert_subjecttable(subjectname,0)
     subjectsboxentry.delete(0,"end")
     refresh_table()
@@ -183,6 +188,9 @@ stop_watch = ttk.Button(
     width=10
 )
 stop_watch.grid(row=1, column=0, padx=0)
+
+update_totaltime_btn=ttk.Button(prepper_frame,text="Update total time",command=refresh_total)
+update_totaltime_btn.pack(side="right")
 
 history_frame=ttk.Frame(tracker)
 history_frame.grid(row=6,column=2,padx=20,pady=5)
