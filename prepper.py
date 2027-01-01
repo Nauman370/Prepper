@@ -198,7 +198,7 @@ def loadhistory():
     history_tree.delete(*history_tree.get_children())
     data=backend.take_sessions()
     for row in data:
-        history_tree.insert("","end",values=row)
+        history_tree.insert("","end",values=(row[1],row[2],row[3]))
     
 
     
