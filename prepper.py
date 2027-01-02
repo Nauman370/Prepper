@@ -248,6 +248,22 @@ todo_tree.heading("Date",text="Date")
 todo_tree.heading("Goal",text="Task")
 todo_tree.grid(row=5,column=5)
 
+def addgoal():
+    goal=todo_entry.get()
+    if not goal:
+        messagebox.error("Error","Enter a Goal")
+        return
+    backend.insertgoal(0,goal)
+    todo_entry.delete(0,"end")
+
+todo_btn=ttk.Button(todo_frame,text="Enter Goal",command=addgoal)
+todo_btn.grid(row=8,column=4)
+
+
+todo_btndelete=ttk.Button(todo_frame,text="Delete goal")
+todo_btndelete.grid(row=8,column=7)
+
+
 clock()
 refresh_table()
 root.mainloop()

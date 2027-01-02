@@ -27,8 +27,20 @@ def init_db():
                  minutes REAL)
         """)
 
-        cursor.execute(query1)
+        query2=("""
+                CREATE TABLE IF NOT EXISTS goals(
+                id INTEGER PRIMARY KEY,
+                date TEXT,
+                goal TEXT)
+        """)
 
+        cursor.execute(query1)
+        cursor.execute(query2)
+
+def insertgoal(date,goal):
+       with sqlite3.connect(database_path)as database:
+              cursor=database.cursor()
+              cursor.execute("INSERT INTO goals(date,goal) VALUES(?,?)",(date,goal))
 def insert_subjecttable(name,hours):
     with sqlite3.connect(database_path)as database:
             cursor=database.cursor()
