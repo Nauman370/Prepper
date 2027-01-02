@@ -262,6 +262,16 @@ def loadgoal():
     for row in data:
         todo_tree.insert("","end",iid=row[0],values=(row[1],row[2]))
 
+def deletegoal():
+    selected=todo_tree.selection()
+    if not selected:
+        messagebox.showerror("Error","Select a row to delete")
+    index=selected[0]
+    with sqlite3.connect("study.db")as database:
+        cursor=database.cursor()
+        cursor.execute("DELETE FROM goals WHERE id=?",(index))
+    loadgoal()
+
 todo_btn=ttk.Button(todo_frame,text="Enter Goal",command=addgoal)
 todo_btn.grid(row=8,column=4)
 
@@ -269,7 +279,7 @@ todo_loadbtn=ttk.Button(todo_frame,text="Load Goals",command=loadgoal)
 todo_loadbtn.grid(row=8,column=5)
 
 
-todo_btndelete=ttk.Button(todo_frame,text="Delete goal")
+todo_btndelete=ttk.Button(todo_frame,text="Delete goal",command=deletegoal)
 todo_btndelete.grid(row=8,column=7)
 
 
