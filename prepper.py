@@ -118,7 +118,7 @@ var = ttk.IntVar()
 var1 = ttk.IntVar()
 
 timer_title = ttk.Label(tracker, text="Study Timer", font=("Arial", 12, "bold"))
-timer_title.grid(row=0, column=1, padx=20, pady=(20, 5))
+timer_title.grid(row=0, column=1, padx=10, pady=(20, 5))
 
 stopwatchvar = ttk.StringVar(value="0")
 stopwatch_label = ttk.Label(tracker, textvariable=stopwatchvar, font=("Arial", 36, "bold"), bootstyle="primary")
@@ -194,18 +194,18 @@ stop_watch.grid(row=1, column=0, padx=0)
 
 update_totaltime_btn=ttk.Button(prepper_frame,text="Update total time",command=refresh_total)
 update_totaltime_btn.pack(side="right")
-
 history_frame=ttk.Frame(tracker)
 history_frame.grid(row=6,column=2,padx=20,pady=5)
-
-history_columns=("Subjects","Hours","Date")
-
+history_columns = ("Subjects", "Hours", "Date")
 history_tree=ttk.Treeview(tracker,bootstyle="info",columns=history_columns,show="headings")
+history_tree.column("Subjects",width=120)
+history_tree.column("Hours",width=120)
+history_tree.column("Date",width=120)
 
 history_tree.heading("Subjects",text="Subject")
 history_tree.heading("Hours",text="Time Studied")
 history_tree.heading("Date",text="Date")
-history_tree.grid(row=1,column=2)
+history_tree.grid(row=1,column=2,rowspan=5)
 def loadhistory():
     history_tree.delete(*history_tree.get_children())
     data=backend.take_sessions()
