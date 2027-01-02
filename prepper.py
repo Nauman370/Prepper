@@ -78,6 +78,7 @@ tracker.columnconfigure(0, weight=1)
 tracker.columnconfigure(1, weight=1)
 
 
+
 select_label = ttk.Label(tracker, text="Select Subject:", font=("Arial", 11, "bold"))
 select_label.grid(row=0, column=0, padx=20, pady=(20, 5), sticky="w")
 
@@ -239,6 +240,13 @@ todo_frame = ttk.Frame(Plan)
 todo_frame.grid(padx=20, pady=20)
 label1 = ttk.Label(todo_frame, text="Enter your Plan")
 label1.grid(row=0, column=0)
+todo_entry=ttk.Entry(todo_frame)
+todo_entry.grid(row=3,column=1)
+todo_columns=("Date","Goal")
+todo_tree=ttk.Treeview(todo_frame,bootstyle="info",columns=todo_columns,show="headings")
+todo_tree.heading("Date",text="Date")
+todo_tree.heading("Goal",text="Task")
+todo_tree.grid(row=5,column=5)
 
 clock()
 refresh_table()
