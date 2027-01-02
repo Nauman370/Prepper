@@ -41,10 +41,18 @@ def insertgoal(date,goal):
        with sqlite3.connect(database_path)as database:
               cursor=database.cursor()
               cursor.execute("INSERT INTO goals(date,goal) VALUES(?,?)",(date,goal))
+
+def takegoal():
+       with sqlite3.connect(database_path)as database:
+              cursor=database.cursor()
+              cursor.execute("SELECT*FROM goals ORDER BY id")
+              goals=cursor.fetchall()
+              return goals
 def insert_subjecttable(name,hours):
     with sqlite3.connect(database_path)as database:
             cursor=database.cursor()
             cursor.execute("INSERT INTO subjects(name,hours) VALUES(?,?)",(name,hours))
+
 
 def take_subjects():
      with sqlite3.connect(database_path)as database:

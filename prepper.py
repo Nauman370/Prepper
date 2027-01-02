@@ -255,9 +255,17 @@ def addgoal():
         return
     backend.insertgoal(0,goal)
     todo_entry.delete(0,"end")
+def loadgoal():
+    todo_tree.delete(*todo_tree.get_children())
+    data=backend.takegoal()
+    for row in data:
+        todo_tree.insert("","end",iid=row[0],values=(row[1],row[2]))
 
 todo_btn=ttk.Button(todo_frame,text="Enter Goal",command=addgoal)
 todo_btn.grid(row=8,column=4)
+
+todo_loadbtn=ttk.Button(todo_frame,text="Load Goals",command=loadgoal)
+todo_loadbtn.grid(row=8,column=5)
 
 
 todo_btndelete=ttk.Button(todo_frame,text="Delete goal")
