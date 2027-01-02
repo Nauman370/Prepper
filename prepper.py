@@ -23,12 +23,14 @@ header = ttk.Frame(root)
 header.pack(side="top", fill="x")
 time_backend = backend.total_minutes()
 time_hours = time_backend / 60
-hours_stuidied = ttk.Label(header, text=f"Total time spent studying:{time_hours:.1f}hours")
+time_minutes=time_hours*60
+hours_stuidied = ttk.Label(header, text=f"Total time spent studying:{time_minutes:.1f} minutes")
 def refresh_total():
     global hours_stuidied
     time_backend = backend.total_minutes()
     time_hours = time_backend / 60
-    hours_stuidied.configure(text=f"Total time spent studying: {time_hours} hours")
+    time_minutes=time_hours*60
+    hours_stuidied.configure(text=f"Total time spent studying: {time_minutes:.1f} minutes")
 
 hours_stuidied.pack(side="top")
 dark_theme = ttk.BooleanVar(value=False)
@@ -278,9 +280,11 @@ todo_btn.grid(row=8,column=4)
 todo_loadbtn=ttk.Button(todo_frame,text="Load Goals",command=loadgoal)
 todo_loadbtn.grid(row=8,column=5)
 
+complete_btn=ttk.Button(todo_frame,text="Mark as complete")
+complete_btn.grid(row=3,column=5)
 
 todo_btndelete=ttk.Button(todo_frame,text="Delete goal",command=deletegoal)
-todo_btndelete.grid(row=8,column=7)
+todo_btndelete.grid(row=8,column=6)
 
 
 clock()
