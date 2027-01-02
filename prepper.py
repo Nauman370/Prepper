@@ -274,13 +274,26 @@ def deletegoal():
         cursor.execute("DELETE FROM goals WHERE id=?",(index))
     loadgoal()
 
+def updategoal():
+    selected=todo_tree.selection()
+    if not selected:
+        messagebox.showerror("Error","Select the goal to be updated")
+    for id in selected:
+        row=todo_tree.item(id,"values")
+        stringtextgoal=str(row[1])
+
+        if not stringtextgoal.startswith("✔ "):
+            new_goal=f"✔{stringtextgoal}"
+            backend.updategoal(new_goal,id)
+            loadgoal()
+
 todo_btn=ttk.Button(todo_frame,text="Enter Goal",command=addgoal)
 todo_btn.grid(row=8,column=4)
 
 todo_loadbtn=ttk.Button(todo_frame,text="Load Goals",command=loadgoal)
 todo_loadbtn.grid(row=8,column=5)
 
-complete_btn=ttk.Button(todo_frame,text="Mark as complete")
+complete_btn=ttk.Button(todo_frame,text="Mark as complete",command=updategoal)
 complete_btn.grid(row=3,column=5)
 
 todo_btndelete=ttk.Button(todo_frame,text="Delete goal",command=deletegoal)

@@ -53,6 +53,12 @@ def insert_subjecttable(name,hours):
             cursor=database.cursor()
             cursor.execute("INSERT INTO subjects(name,hours) VALUES(?,?)",(name,hours))
 
+def updategoal(newgoal,goal_id):
+       with sqlite3.connect(database_path)as database:
+              cursor=database.cursor()
+              cursor.execute("UPDATE goals SET goal =? WHERE id=?",(newgoal,goal_id))
+                   
+
 
 def take_subjects():
      with sqlite3.connect(database_path)as database:
