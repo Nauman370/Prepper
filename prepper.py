@@ -250,10 +250,11 @@ todo_tree.grid(row=5,column=5)
 
 def addgoal():
     goal=todo_entry.get()
+    date_goal=date.today().isoformat()
     if not goal:
-        messagebox.error("Error","Enter a Goal")
+        messagebox.showerror("Error","Enter a Goal")
         return
-    backend.insertgoal(0,goal)
+    backend.insertgoal(date_goal,goal)
     todo_entry.delete(0,"end")
 def loadgoal():
     todo_tree.delete(*todo_tree.get_children())
